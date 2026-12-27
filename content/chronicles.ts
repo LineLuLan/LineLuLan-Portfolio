@@ -182,8 +182,8 @@ export const chronicles: ChronicleEvent[] = [
     id: 'igot-contract',
     date: '2026-11-01',
     type: 'role',
-    title: 'AI Engineer · iGot',
-    org: 'iGot',
+    title: 'AI Engineer · iGOT AI',
+    org: 'iGOT AI',
     description: 'One-month contract as AI Engineer / Research Engineer: platform engineering, causal inference and forecasting.',
   },
   {

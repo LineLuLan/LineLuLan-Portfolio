@@ -103,7 +103,7 @@ export const experience: ExperienceOrg[] = [
   },
   {
     // Keep this entry general (Line, 2026-12-28).
-    id: 'igot', org: 'iGot', initials: 'iG',
+    id: 'igot', org: 'iGOT AI', logo: '/experience/logos/igot-ai.svg',
     summary: 'An AI platform company. I joined on a one-month contract across engineering and research.',
     roles: [{
       title: 'AI Engineer / Research Engineer', type: 'Contract', start: '2026-11', end: '2026-11',

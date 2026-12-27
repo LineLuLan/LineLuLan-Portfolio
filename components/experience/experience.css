@@ -41,7 +41,7 @@ html[data-motion="on"] .experience-panel:not([hidden]) { animation: experience-e
   .experience-directory { display: flex; flex-direction: column; }
   .experience-directory > header { flex-shrink: 0; }
   .experience-tabs { flex-direction: column; overflow-y: auto; align-self: start; max-height: 100%; scrollbar-width: thin; scrollbar-color: var(--color-line) var(--color-panel); }
-  .experience-tab { flex-basis: auto; width: 100%; }
+  .experience-tab { flex-basis: auto; width: 100%; padding-block: 0.5rem; }
   .experience-panel { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem; scrollbar-width: thin; scrollbar-color: var(--color-accent) var(--color-panel); scrollbar-gutter: stable; --fade-top: 0px; --fade-bottom: 0px; mask-image: linear-gradient(to bottom, transparent, var(--color-ink) var(--fade-top), var(--color-ink) calc(100% - var(--fade-bottom)), transparent); }
   .experience-panel[data-scroll-top="true"] { --fade-top: 1.25rem; }
   .experience-panel[data-scroll-bottom="true"] { --fade-bottom: 1.25rem; }

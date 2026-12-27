@@ -21,8 +21,8 @@ try {
   async function selected(name) {
     await page.waitForFunction((name) => document.querySelector('[aria-roledescription="slide"][aria-hidden="false"]')?.getAttribute('aria-label')?.includes(name), name);
   }
-  assert.equal(await region.locator('[aria-roledescription="slide"]').count(), 4);
-  assert.equal(await region.locator('[inert]').count(), 3);
+  assert.equal(await region.locator('[aria-roledescription="slide"]').count(), 9);
+  assert.equal(await region.locator('[inert]').count(), 8);
   assert.equal(await region.getByText('Dengue Shock Prediction').count(), 0);
   await selected('GoiBERT-M');
   for (const id of ['work', 'framework']) {
@@ -37,14 +37,14 @@ try {
   }
   await page.screenshot({ path: join(tmpdir(), 'line-projects-desktop.png') });
   await region.getByRole('button', { name: 'Previous project', exact: true }).click();
-  await selected('Panic Hub');
+  await selected('Ezidatic');
   await region.getByRole('button', { name: 'Next project', exact: true }).click();
   await selected('GoiBERT-M');
   await region.focus();
   await page.keyboard.press('ArrowRight');
-  await selected('EnStudy-Hub');
-  await region.getByRole('button', { name: 'Show Ezidatic', exact: true }).click();
-  await selected('Ezidatic');
+  await selected('Line Harness');
+  await region.getByRole('button', { name: 'Show HPFN', exact: true }).click();
+  await selected('HPFN');
   // The visible neighboring surface selects without following its inert links.
   const neighbor = region.locator('[aria-roledescription="slide"]', { hasText: 'Panic Hub' }).locator('button');
   const neighborBox = await neighbor.boundingBox();
@@ -58,14 +58,14 @@ try {
   assert.equal(await video.getAttribute('allow'), 'encrypted-media; picture-in-picture');
   assert.equal(await video.getAttribute('loading'), 'lazy');
   assert.equal(await video.getAttribute('referrerpolicy'), 'strict-origin-when-cross-origin');
-  assert.equal(await page.locator('#chapter-dataset').count(), 0);
+  assert.equal(await page.locator('#chapter-dataset').count(), 1);
   assert.equal(await page.locator('header[data-site-header] a').first().getAttribute('href'), '/');
   assert.equal(await page.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link', { name: 'Work', exact: true }).getAttribute('href'), '/#work');
   await page.getByRole('navigation', { name: 'Sections', exact: true }).getByRole('link', { name: 'Work', exact: true }).click();
   await page.waitForURL(`${base}/#work`);
   await page.waitForFunction(() => Math.abs(document.querySelector('#work').getBoundingClientRect().top - document.querySelector('[data-site-header]').getBoundingClientRect().height) < 3);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'work');
-  for (const slug of ['goibert-m', 'enstudy-hub', 'ezidatic', 'panic-hub', 'dengue-shock-prediction']) {
+  for (const slug of ['goibert-m', 'hpfn', 'enstudy-hub', 'ezidatic', 'panic-hub', 'dengue-shock-prediction']) {
     const response = await page.goto(`${base}/projects/${slug}`);
     assert.equal(response.status(), 200);
     assert.ok((await page.title()).includes(await page.locator('h1').innerText()));
@@ -107,7 +107,7 @@ try {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 310, y }] });
     for (const x of [285, 245, 205, 165, 125, 85]) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await phone.waitForFunction(() => document.querySelector('[aria-roledescription="slide"][aria-hidden="false"]')?.getAttribute('aria-label')?.includes('EnStudy-Hub'));
+    await phone.waitForFunction(() => document.querySelector('[aria-roledescription="slide"][aria-hidden="false"]')?.getAttribute('aria-label')?.includes('Line Harness'));
     assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await phone.screenshot({ path: join(tmpdir(), `line-projects-mobile-${motion}.png`) });
   }
@@ -122,13 +122,13 @@ try {
     const frames = [];
     for (let i = 0; i < 24; i++) {
       await new Promise(requestAnimationFrame);
-      const slide = carousel.querySelector('[aria-label="3 of 4: Ezidatic"]');
+      const slide = carousel.querySelector('[aria-label="5 of 9: CreditMiner"]');
       if (getComputedStyle(slide).visibility === 'visible') frames.push(new DOMMatrix(getComputedStyle(slide).transform).m41);
     }
     return frames;
   });
-  assert.ok(recycledFrames.length > 0 && recycledFrames.every((x) => x < 0), `recycled slide crossed center: ${recycledFrames}`);
-  await selected('Panic Hub');
+  assert.deepEqual(recycledFrames, [], `recycled slide became visible: ${recycledFrames}`);
+  await selected('Ezidatic');
   await page.locator('#framework').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('#framework mask path')).strokeDashoffset) === 0);
   assert.equal(await page.locator('#framework mask').getAttribute('maskUnits'), 'userSpaceOnUse');

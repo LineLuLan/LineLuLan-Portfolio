@@ -74,7 +74,78 @@ export const projects: Project[] = [
     },
     why: 'Shows I can design the system around AI agents (routing, guardrails, observability, review) instead of only prompting them, and that I measure whether it works.',
   },
-  // Intent: feature Line's CreditMiner story and screenshots. Status: listed third. Next: none. Blockers: none. Confidence: supplied project facts.
+  // Copy from Line's HPFN write-up (2026-12-28); every number is from its results table.
+  {
+    slug: 'hpfn',
+    planet: 'mars',
+    year: '2026',
+    name: 'HPFN',
+    tagline: 'Turns a garment order into three checked cutting plans, with a Rust nesting engine and an assistant that never makes up a number.',
+    domains: ['LLM', 'other'],
+    state: 'live',
+    featured: true,
+    problem:
+      'A garment factory gets an order in several sizes and must answer two questions before cutting: which sizes to cut together and in how many layers, and where each pattern piece goes so the least fabric is wasted. The answers depend on each other, because a good size mix lets small pieces fill the gaps between large ones. HPFN solves both in one run.',
+    dataset:
+      'Garment orders imported from JSON, Excel or CSV: pattern pieces, sizes, quantities and fabric width. The order in the screenshots is 810 pairs of jeans in four sizes on 1.5 m wide fabric. The engine was measured on the ten orders of the competition final.',
+    method:
+      'I built the nesting engine in Rust on top of the open-source Sparrow library, then added a second search core that places large pieces first, allows short overlaps and presses the layout shorter; a linear program removes the last bits of length. The planner uses integer programming to match the exact order quantity with the least fabric, and a separate checker blocks any export with overlapping, misplaced or miscounted pieces. In the Vietnamese assistant, NPC-Bot, the language model only works out what the user is asking: code supplies every figure, and a model reply that contains its own digits is rejected.',
+    results:
+      '2nd Prize and the Most Favourite Award at IT Hackathon 2026 with team 5NPCs. Average fabric efficiency was 89.47% on the ten final orders (one run each, 15 minutes per order, 16 threads), using about 250 m or 3.6% less fabric than the step-by-step size matching common in the trade. All 99 plans from 33 five-minute runs passed the separate checker. Current limits: pieces rotate only by 0° or 180°, stripe and plaid matching is not supported, and the online demo ran from our own machine for the final.',
+    tech: ['Rust', 'Axum', 'TypeScript', 'React 19', 'OpenAI', 'Node.js', 'Playwright'],
+    role: 'Engine, planner and AI assistant · web server, integration and deployment · mentor of team 5NPCs',
+    collaborators: [
+      { name: 'Nguyễn Vũ Thuần', role: 'team leader' },
+      { name: 'Dương Gia Lượng', role: 'first dashboard, marker and order screens' },
+      { name: 'Ngô Đức Anh', role: 'dashboard pages and landing page' },
+      { name: 'Lê Hoàng Phúc', role: 'dashboard redesign, cost and profit analysis' },
+    ],
+    links: {
+      github: 'https://github.com/luongisme/5NPCs-HPFN',
+    },
+    image: '/projects/hpfn/marker-editor.png',
+    gallery: [
+      { src: '/projects/hpfn/marker-editor.png', width: 1440, height: 900, alt: 'HPFN marker editor: 66 jeans pieces in sizes S, M and L packed on 1.5 m wide fabric, with plans A, B and C on the right', caption: 'Marker editor: 66 pieces in three sizes on one layout' },
+      { src: '/projects/hpfn/compare-plans.png', width: 1440, height: 900, alt: 'HPFN comparison page with three cutting plans side by side: markers, spreads, efficiency, total fabric and fabric per garment', caption: 'Three plans compared: 86.71%, 86.34% and 83.24% efficiency' },
+      { src: '/projects/hpfn/npc-bot.png', width: 1440, height: 900, alt: 'NPC-Bot answering in Vietnamese what the profit is if fabric costs 10% more, with a note that the software calculated the figures', caption: 'NPC-Bot: the profit if fabric costs 10% more, calculated by code' },
+      { src: '/experience/it-hackathon-2nd.jpg', width: 1600, height: 1200, alt: 'The five members of team 5NPCs with medals, the trophy and the 2nd Prize and Most Favourite Award boards', caption: 'IT Hackathon 2026: 2nd Prize and Most Favourite Award' },
+    ],
+    dabm: {
+      D: 'garment orders · pattern pieces, sizes, quantities, fabric width',
+      A: 'cutting-room planners choosing a plan before the fabric is cut',
+      B: 'size mixes and layouts that waste fabric or add extra spreads',
+      M: 'nesting search · linear and integer programming · intent-only LLM',
+    },
+    why: 'Shows I can take a hard optimization problem to a product people can use, and draw a clear line for AI: the model understands the question, code owns every number.',
+  },
+  {
+    slug: 'panic-hub',
+    planet: 'jupiter',
+    year: '2026',
+    name: 'Panic Hub',
+    links: { video: 'https://youtu.be/Vw9_MV7uf-c' },
+    tagline: 'Real-time agentic AI simulation game with 50+ concurrent LLM-driven agents.',
+    domains: ['LLM', 'ML'],
+    state: 'live',
+    problem:
+      'Simulate a market under panic: dozens of autonomous agents reacting to breaking events in real time, each with its own memory and temperament, without the simulation stalling, contradicting itself or burning through an inference budget.',
+    dataset:
+      'No fixed dataset: the world state is generated live. Each tick carries the market state, macroeconomic constraints and every agent\'s memory of what it has seen, and LLM-generated events feed back into that state.',
+    method:
+      'Core simulation logic for a multi-agent environment with 50+ concurrent agents, combining probabilistic decision-making, LLM-driven events and macroeconomic constraints. Inference is routed across Gemini, Groq and Cerebras so each call goes to the fastest affordable provider; agents run asynchronously and every LLM output is validated with Pydantic before it can change the world state, so one malformed answer never corrupts the run.',
+    results:
+      'Shipped in March 2026 with the 100B Studio team; the recorded demo shows 50+ agents reacting to events live. The validation layer turned free-form model output into typed state changes, which kept a long-running simulation stable.',
+    tech: ['Python 3.11', 'PyTorch', 'Pydantic', 'AsyncIO', 'Gemini', 'Groq', 'Cerebras'],
+    role: 'AI Architect · simulation logic and LLM routing · 100B Studio',
+    dabm: {
+      D: 'simulated market state · agent memories',
+      A: '50+ concurrent autonomous agents',
+      B: 'panic propagation under macro constraints',
+      M: 'probabilistic decisions · LLM event generation',
+    },
+    why: 'Proves I can keep a large multi-agent LLM system structured, fast, and cheap under real-time load.',
+  },
+  // Intent: feature Line's CreditMiner story and screenshots. Status: listed fifth. Next: none. Blockers: none. Confidence: supplied project facts.
   {
     slug: 'creditminer',
     planet: 'jupiter',
@@ -245,33 +316,6 @@ export const projects: Project[] = [
     },
     eta: 'Q3 2026',
     why: 'Shows end-to-end Data + AI delivery — from ingestion and AutoML pipelines to a multi-provider LLM agent system, all behind a production-grade extensible architecture that one engineer can ship and maintain.',
-  },
-  {
-    slug: 'panic-hub',
-    planet: 'jupiter',
-    year: '2026',
-    name: 'Panic Hub',
-    links: { video: 'https://youtu.be/Vw9_MV7uf-c' },
-    tagline: 'Real-time agentic AI simulation game with 50+ concurrent LLM-driven agents.',
-    domains: ['LLM', 'ML'],
-    state: 'live',
-    problem:
-      'Simulate a market under panic: dozens of autonomous agents reacting to breaking events in real time, each with its own memory and temperament, without the simulation stalling, contradicting itself or burning through an inference budget.',
-    dataset:
-      'No fixed dataset: the world state is generated live. Each tick carries the market state, macroeconomic constraints and every agent\'s memory of what it has seen, and LLM-generated events feed back into that state.',
-    method:
-      'Core simulation logic for a multi-agent environment with 50+ concurrent agents, combining probabilistic decision-making, LLM-driven events and macroeconomic constraints. Inference is routed across Gemini, Groq and Cerebras so each call goes to the fastest affordable provider; agents run asynchronously and every LLM output is validated with Pydantic before it can change the world state, so one malformed answer never corrupts the run.',
-    results:
-      'Shipped in March 2026 with the 100B Studio team; the recorded demo shows 50+ agents reacting to events live. The validation layer turned free-form model output into typed state changes, which kept a long-running simulation stable.',
-    tech: ['Python 3.11', 'PyTorch', 'Pydantic', 'AsyncIO', 'Gemini', 'Groq', 'Cerebras'],
-    role: 'AI Architect · simulation logic and LLM routing · 100B Studio',
-    dabm: {
-      D: 'simulated market state · agent memories',
-      A: '50+ concurrent autonomous agents',
-      B: 'panic propagation under macro constraints',
-      M: 'probabilistic decisions · LLM event generation',
-    },
-    why: 'Proves I can keep a large multi-agent LLM system structured, fast, and cheap under real-time load.',
   },
   {
     slug: 'dengue-shock-prediction',

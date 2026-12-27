@@ -160,7 +160,7 @@ export function ProjectCarousel({ projects, hfDownloads = {}, githubStars = {} }
         {cursorVisible && !reducedMotion && <motion.span aria-hidden="true" className="carousel-drag-cursor"
           style={{ x: cursorX, y: cursorY }}>← {isDragging ? 'Release' : 'Drag'} →</motion.span>}
       </div>
-      <div className="mx-auto mt-4 grid max-w-xl grid-cols-[2.75rem_1fr_2.75rem] items-center">
+      <div className="mx-auto mt-4 grid max-w-xl grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center">
         <button type="button" aria-label="Previous project" onClick={() => select(active - 1)} className="motion-control grid size-11 place-items-center rounded-[var(--theme-control-radius)] border hairline text-ink hover:border-accent hover:text-accent"><ArrowLeft size={20} aria-hidden="true" /></button>
         <div className="flex justify-center" aria-label="Choose project">
           {projects.map((project, index) => (

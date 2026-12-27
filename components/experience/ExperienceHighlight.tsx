@@ -9,7 +9,7 @@ export function ExperienceHighlight({ highlight, eager = false, role = false }: 
   highlight: Highlight; eager?: boolean; role?: boolean;
 }) {
   const Heading = role ? 'h5' : 'h4';
-  const award = /Winner|Place/.test(highlight.title);
+  const award = /Winner|Place|Prize/.test(highlight.title);
   return (
     <article className="experience-highlight">
       <p className="experience-highlight-eyebrow">

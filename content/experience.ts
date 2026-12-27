@@ -102,11 +102,32 @@ export const experience: ExperienceOrg[] = [
     }],
   },
   {
+    // Keep this entry general (Line, 2026-12-28).
+    id: 'igot', org: 'iGot', initials: 'iG',
+    summary: 'An AI platform company. I joined on a one-month contract across engineering and research.',
+    roles: [{
+      title: 'AI Engineer / Research Engineer', type: 'Contract', start: '2026-11', end: '2026-11',
+      bullets: [
+        'Contributed features and fixes to an AI platform through reviewed pull requests.',
+        'Researched causal inference and forecasting methods.',
+        'Wrote technical reports and presented the methods to the team.',
+      ],
+      skills: ['Python', 'Causal inference', 'Forecasting', 'Experiment design', 'Technical writing'],
+    }],
+  },
+  {
     id: 'iu', org: 'International University, VNU-HCM', logo: '/experience/logos/iu-vnuhcm.png',
     highlights: [{
       title: 'Academic record',
       body: 'BSc Data Science, 2023 – expected 2028. Course-by-course grades, semester GPA and the cumulative trend.',
       link: { href: '/transcript', label: 'See every course and grade' },
+    }, {
+      title: '2nd Prize · IT Hackathon 2026', date: '2026-12',
+      body: '2nd Prize and the Most Favourite Award with the five-person team 5NPCs, for HPFN: a fabric cutting planner for garment factories. I mentored the team and built the Rust engine, the planner, the web server and the AI assistant.',
+      link: { href: '/projects/hpfn', label: 'Read the project story' },
+      photos: [{ src: '/experience/it-hackathon-2nd.jpg', width: 1600, height: 1200,
+        alt: 'Line and teammates of team 5NPCs with medals, the trophy and the 2nd Prize and Most Favourite Award boards',
+        caption: 'IT Hackathon 2026, 2nd Prize and Most Favourite Award' }],
     }, {
       title: '3rd Place · IU AI Competition 2025', date: '2025-12',
       body: 'Third prize at the university-wide IU AI Competition with a four-person team, for AI Legal Council: an offline courtroom simulator for Vietnamese law students.',

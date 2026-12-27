@@ -15,7 +15,7 @@ try {
   await page.locator('.career-node').first().waitFor();
   await page.waitForFunction(() => document.documentElement.dataset.motion === 'off');
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await page.locator('.career-node').count(), 21);
+  assert.equal(await page.locator('.career-node').count(), 23);
   for (const id of ['record', 'contact']) {
     const sizes = await page.locator(`#${id}`).evaluate((element) => {
       const rect = element.getBoundingClientRect();
@@ -108,7 +108,7 @@ try {
   // Test actual server HTML with JavaScript disabled, beyond the unit-level SSR harness.
   const noJS = await browser.newPage({ javaScriptEnabled: false });
   await noJS.goto('http://127.0.0.1:3000/');
-  assert.equal(await noJS.locator('.career-title').count(), 21);
+  assert.equal(await noJS.locator('.career-title').count(), 23);
   assert.ok((await noJS.locator('.career-title').allTextContents()).every((title) => title.length > 0));
   await noJS.close();
   const animated = await browser.newPage({ viewport: { width: 1440, height: 900 } });

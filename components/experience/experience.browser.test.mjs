@@ -21,7 +21,7 @@ try {
   assert.deepEqual(await nav.locator('a').allTextContents(), ['About', 'Experience', 'Stack', 'Work', 'Framework', 'Record', 'Contact']);
   const tabs = page.getByRole('tablist', { name: 'Organizations' });
   assert.equal(await tabs.getAttribute('aria-orientation'), 'vertical');
-  assert.equal(await tabs.getByRole('tab').count(), 6);
+  assert.equal(await tabs.getByRole('tab').count(), 7);
   assert.equal(await tabs.locator('[tabindex="0"]').count(), 1);
   const first = tabs.getByRole('tab').first();
   await first.focus();
@@ -78,12 +78,12 @@ try {
   assert.ok(await tabs.evaluate((element) => element.scrollLeft > 0));
   await page.screenshot({ path: join(tmpdir(), 'line-r5-experience-mobile.png') });
 
-  // Verify every organization and all eight roles are present before hydration.
+  // Verify every organization and all ten roles are present before hydration.
   const noJS = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce' });
   await noJS.goto(base);
-  assert.equal(await noJS.locator('#experience [role="tabpanel"]').count(), 6);
-  assert.equal(await noJS.locator('#experience .experience-role > h4').count(), 8);
-  assert.equal(await noJS.locator('#experience .experience-role ul.list-disc li').count(), 22);
+  assert.equal(await noJS.locator('#experience [role="tabpanel"]').count(), 7);
+  assert.equal(await noJS.locator('#experience .experience-role > h4').count(), 10);
+  assert.equal(await noJS.locator('#experience .experience-role ul.list-disc li').count(), 42);
   assert.equal(await noJS.locator('#experience [role="tab"][aria-selected="true"]').count(), 1);
   assert.equal(await noJS.locator('.coverflow-slide[aria-hidden="false"]').evaluate((element) => getComputedStyle(element).visibility), 'visible');
   await noJS.close();

@@ -1,0 +1,4 @@
+# pnpm 11+ fails the install until every dependency build script is reviewed.
+# unrs-resolver (ESLint only) ships prebuilt binaries, so its script stays off.
+allowBuilds:
+  unrs-resolver: false

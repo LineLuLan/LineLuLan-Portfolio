@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/react';
 import { SITE_URL, SOCIAL } from '@/lib/constants';
 import { BootSplashGate } from '@/components/ui/BootSplashGate';
@@ -12,23 +12,32 @@ import { themeInitScript } from '@/lib/themes';
 import { GuidedTour } from '@/components/tour/GuidedTour';
 import './globals.css';
 
-const sans = Manrope({
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500', '700', '800'],
+// Self-hosted variable fonts (latin, latin-ext, vietnamese): Google Fonts sometimes returns URLs that break the build.
+const sans = localFont({
+  src: [
+    { path: './fonts/manrope.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/manrope.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/manrope.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/manrope.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500'],
+const jetbrains = localFont({
+  src: [
+    { path: './fonts/jetbrains-mono.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/jetbrains-mono.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
 });
 
-const display = Space_Grotesk({
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['500', '700'],
+const display = localFont({
+  src: [
+    { path: './fonts/space-grotesk.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
 });
